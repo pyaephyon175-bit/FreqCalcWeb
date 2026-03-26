@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequency Calculator - Web App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Frequency Calculator</h1>
+            <p>Advanced Satellite Frequency Calculations</p>
+        </header>
+
+        <main>
+            <!-- Calculator Selector -->
+            <section class="calculator-selector">
+                <h2>Select Calculator</h2>
+                <div class="selector-buttons">
+                    <button id="basicCalcBtn" class="selector-btn active">
+                        <i class="material-icons">calculate</i>
+                        Basic Frequency Calculator
+                    </button>
+                    <button id="cncCalcBtn" class="selector-btn">
+                        <i class="material-icons">settings_input_antenna</i>
+                        CNC Calculator
+                    </button>
+                </div>
+            </section>
+
+            <!-- Basic Frequency Calculator -->
+            <section id="basicCalculator" class="calculator-section active">
+                <h2>Basic Frequency Calculator</h2>
+                
+                <!-- Profile Management -->
+                <div class="management-section">
+                    <h3>Profile Management</h3>
+                    <div class="management-buttons">
+                        <div class="management-group">
+                            <h4>Profiles</h4>
+                            <div class="profile-actions">
+                                <button id="addProfileBtn" class="btn-secondary">
+                                    <i class="material-icons">add</i>
+                                    Add Profile
+                                </button>
+                                <button id="editProfileBtn" class="btn-secondary">
+                                    <i class="material-icons">edit</i>
+                                    Edit Profile
+                                </button>
+                                <button id="deleteProfileBtn" class="btn-secondary">
+                                    <i class="material-icons">delete</i>
+                                    Delete Profile
+                                </button>
+                            </div>
+                            <select id="profileSelect" class="profile-select">
+                                <option value="">Select Profile</option>
+                            </select>
+                            <button id="loadProfileBtn" class="btn-secondary">
+                                <i class="material-icons">download</i>
+                                Load
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LO Values -->
+                <div class="input-group">
+                    <h3>LO Values</h3>
+                    <div class="lo-inputs">
+                        <div class="input-field">
+                            <label for="satLo">SAT LO (MHz)</label>
+                            <input type="number" id="satLo" value="2225" step="0.001">
+                        </div>
+                        <div class="input-field">
+                            <label for="bucLo">BUC LO (MHz)</label>
+                            <input type="number" id="bucLo" value="4900" step="0.001">
+                        </div>
+                        <div class="input-field">
+                            <label for="lnbLo">LNB LO (MHz)</label>
+                            <input type="number" id="lnbLo" value="5150" step="0.001">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frequency Selection -->
+                <div class="input-group">
+                    <h3>Known Frequency</h3>
+                    <div class="frequency-selection">
+                        <div class="radio-group">
+                            <label><input type="radio" name="knownFreq" value="ul" checked> Uplink frequency</label>
+                            <label><input type="radio" name="knownFreq" value="dl"> Downlink frequency</label>
+                            <label><input type="radio" name="knownFreq" value="txl"> Tx L-band</label>
+                            <label><input type="radio" name="knownFreq" value="rxl"> Rx L-band</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="basicCalculateBtn" class="btn-primary">
+                        <i class="material-icons">calculate</i>
+                        Calculate
+                    </button>
+                    <button id="basicClearBtn" class="btn-secondary">
+                        <i class="material-icons">clear</i>
+                        Clear
+                    </button>
+                </div>
+
+                <!-- Results -->
+                <div class="results-section">
+                    <h3>Results</h3>
+                    <p class="help-text">Enter your known frequency in the corresponding field below, then click Calculate:</p>
+                    <div class="frequency-results">
+                        <div class="result-item">
+                            <label>Uplink frequency (MHz)</label>
+                            <input type="number" id="ulResult" step="0.001" placeholder="Enter if known">
+                        </div>
+                        <div class="result-item">
+                            <label>Downlink frequency (MHz)</label>
+                            <input type="number" id="dlResult" step="0.001" placeholder="Enter if known">
+                        </div>
+                        <div class="result-item">
+                            <label>Tx L-band (MHz)</label>
+                            <input type="number" id="txlResult" step="0.001" placeholder="Enter if known">
+                        </div>
+                        <div class="result-item">
+                            <label>Rx L-band (MHz)</label>
+                            <input type="number" id="rxlResult" step="0.001" placeholder="Enter if known">
+                        </div>
+                    </div>
+
+                    <!-- Preset Management -->
+                    <div class="management-section">
+                        <h3>Preset Management</h3>
+                        <div class="management-buttons">
+                            <div class="management-group">
+                                <h4>Presets</h4>
+                                <div class="preset-actions">
+                                    <button id="savePresetBtn" class="btn-secondary">
+                                        <i class="material-icons">save</i>
+                                        Save Preset
+                                    </button>
+                                    <button id="editPresetBtn" class="btn-secondary">
+                                        <i class="material-icons">edit</i>
+                                        Edit Preset
+                                    </button>
+                                    <button id="deletePresetBtn" class="btn-secondary">
+                                        <i class="material-icons">delete</i>
+                                        Delete Preset
+                                    </button>
+                                </div>
+                                <select id="presetSelect" class="preset-select">
+                                    <option value="">Select Preset</option>
+                                </select>
+                                <button id="loadPresetBtn" class="btn-secondary">
+                                    <i class="material-icons">download</i>
+                                    Load
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CNC Calculator -->
+            <section id="cncCalculator" class="calculator-section">
+                <h2>CNC Calculator</h2>
+                
+                <!-- CNC Profile Management -->
+                <div class="management-section">
+                    <h3>CNC Profile Management</h3>
+                    <div class="management-buttons">
+                        <div class="management-group">
+                            <h4>CNC Profiles</h4>
+                            <div class="profile-actions">
+                                <button id="addCncProfileBtn" class="btn-secondary">
+                                    <i class="material-icons">add</i>
+                                    Add Profile
+                                </button>
+                                <button id="editCncProfileBtn" class="btn-secondary">
+                                    <i class="material-icons">edit</i>
+                                    Edit Profile
+                                </button>
+                                <button id="deleteCncProfileBtn" class="btn-secondary">
+                                    <i class="material-icons">delete</i>
+                                    Delete Profile
+                                </button>
+                            </div>
+                            <select id="cncProfileSelect" class="profile-select">
+                                <option value="">Select Profile</option>
+                            </select>
+                            <button id="loadCncProfileBtn" class="btn-secondary">
+                                <i class="material-icons">download</i>
+                                Load
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Symbol Rate Calculator -->
+                <div class="cnc-section">
+                    <h3>Symbol Rate Calculator</h3>
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="rollOff">Roll-off</label>
+                            <input type="number" id="rollOff" value="0.2" step="0.01">
+                        </div>
+                        <div class="input-field">
+                            <label for="bandwidth">Bandwidth (MHz)</label>
+                            <input type="number" id="bandwidth" value="36" step="0.001">
+                        </div>
+                        <div class="input-field">
+                            <label>Symbol Rate (MSps)</label>
+                            <input type="number" id="symbolRateResult" readonly step="0.001">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CNC Frequency Calculator -->
+                <div class="cnc-section">
+                    <h3>CNC Frequency Calculator</h3>
+                    
+                    <!-- LO Values -->
+                    <div class="lo-inputs-grid">
+                        <div class="input-field">
+                            <label for="cncSatLo">SAT LO (MHz)</label>
+                            <input type="number" id="cncSatLo" value="2225" step="0.001">
+                        </div>
+                        <div class="input-field">
+                            <label for="hubBucLo">Hub BUC LO (MHz)</label>
+                            <input type="number" id="hubBucLo" value="4900" step="0.001">
+                        </div>
+                        <div class="input-field">
+                            <label for="hubLnbLo">Hub LNB LO (MHz)</label>
+                            <input type="number" id="hubLnbLo" value="5150" step="0.001">
+                        </div>
+                        <div class="input-field">
+                            <label for="remBucLo">Remote BUC LO (MHz)</label>
+                            <input type="number" id="remBucLo" value="4950" step="0.001">
+                        </div>
+                        <div class="input-field">
+                            <label for="remLnbLo">Remote LNB LO (MHz)</label>
+                            <input type="number" id="remLnbLo" value="5150" step="0.001">
+                        </div>
+                        <div class="input-field">
+                            <label for="cUlCenter">Uplink Center frequency (MHz)</label>
+                            <input type="number" id="cUlCenter" step="0.001" placeholder="Enter UL Center">
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button id="cncCalculateBtn" class="btn-primary">
+                            <i class="material-icons">calculate</i>
+                            Calculate
+                        </button>
+                        <button id="cncClearBtn" class="btn-secondary">
+                            <i class="material-icons">clear</i>
+                            Clear
+                        </button>
+                    </div>
+
+                    <!-- Frequency Results -->
+                    <div class="results-section">
+                        <h3>Frequency Results</h3>
+                        
+                        <!-- On-air Band Results -->
+                        <div class="result-group">
+                            <h4>Uplink Frequency Results</h4>
+                            <div class="frequency-grid">
+                                <div class="result-item">
+                                    <label>UL Start (MHz)</label>
+                                    <input type="number" id="cUlStart" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>UL Center (MHz)</label>
+                                    <input type="number" id="cUlCenterResult" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>UL Stop (MHz)</label>
+                                    <input type="number" id="cUlStop" readonly step="0.001">
+                                </div>
+							</div>
+						</div>
+						
+						<!-- Downlink Frequency Results -->
+                        <div class="result-group">	
+                          	<h4>Downlink Frequency Results</h4>
+                            <div class="frequency-grid">
+								<div class="result-item">
+                                    <label>DL Start (MHz)</label>
+                                    <input type="number" id="cDlStart" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>DL Center (MHz)</label>
+                                    <input type="number" id="cDlCenterResult" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>DL Stop (MHz)</label>
+                                    <input type="number" id="cDlStop" readonly step="0.001">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hub L-band Results -->
+                        <div class="result-group">
+                            <h4>Hub L-band Results</h4>
+                            <div class="frequency-grid">
+                                <div class="result-item">
+                                    <label>UL Start (MHz)</label>
+                                    <input type="number" id="hubLulStart" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>UL Center (MHz)</label>
+                                    <input type="number" id="hubLulCenter" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>UL Stop (MHz)</label>
+                                    <input type="number" id="hubLulStop" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>DL Start (MHz)</label>
+                                    <input type="number" id="hubLdlStart" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>DL Center (MHz)</label>
+                                    <input type="number" id="hubLdlCenter" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>DL Stop (MHz)</label>
+                                    <input type="number" id="hubLdlStop" readonly step="0.001">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Remote L-band Results -->
+                        <div class="result-group">
+                            <h4>Remote L-band Results</h4>
+                            <div class="frequency-grid">
+                                <div class="result-item">
+                                    <label>UL Start (MHz)</label>
+                                    <input type="number" id="remLulStart" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>UL Center (MHz)</label>
+                                    <input type="number" id="remLulCenter" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>UL Stop (MHz)</label>
+                                    <input type="number" id="remLulStop" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>DL Start (MHz)</label>
+                                    <input type="number" id="remLdlStart" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>DL Center (MHz)</label>
+                                    <input type="number" id="remLdlCenter" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>DL Stop (MHz)</label>
+                                    <input type="number" id="remLdlStop" readonly step="0.001">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modem Results -->
+                        <div class="result-group">
+                            <h4>Modem Results</h4>
+                            <div class="frequency-grid">
+                                <div class="result-item">
+                                    <label>Hub Mod Freq (MHz)</label>
+                                    <input type="number" id="hubModFreq" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>Hub Demod Freq (MHz)</label>
+                                    <input type="number" id="hubDemodFreq" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>Remote Mod Freq (MHz)</label>
+                                    <input type="number" id="remModFreq" readonly step="0.001">
+                                </div>
+                                <div class="result-item">
+                                    <label>Remote Demod Freq (MHz)</label>
+                                    <input type="number" id="remDemodFreq" readonly step="0.001">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CNC Preset Management -->
+                    <div class="management-section">
+                        <h3>CNC Preset Management</h3>
+                        <div class="management-buttons">
+                            <div class="management-group">
+                                <h4>CNC Presets</h4>
+                                <div class="preset-actions">
+                                    <button id="saveCncPresetBtn" class="btn-secondary">
+                                        <i class="material-icons">save</i>
+                                        Save Preset
+                                    </button>
+                                    <button id="editCncPresetBtn" class="btn-secondary">
+                                        <i class="material-icons">edit</i>
+                                        Edit Preset
+                                    </button>
+                                    <button id="deleteCncPresetBtn" class="btn-secondary">
+                                        <i class="material-icons">delete</i>
+                                        Delete Preset
+                                    </button>
+                                </div>
+                                <select id="cncPresetSelect" class="preset-select">
+                                    <option value="">Select Preset</option>
+                                </select>
+                                <button id="loadCncPresetBtn" class="btn-secondary">
+                                    <i class="material-icons">download</i>
+                                    Load
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Frequency Calculator - Web Version</p>
+            <p>Developer - Pyae Phyo Naing @ConnectGateway</p>
+        </footer>
+    </div>
+
+    <script src="frequencyCalculator.js"></script>
+    <script src="basicProfileManager.js"></script>
+    <script src="cncCalculator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+📱 Basic Calculator
+   ├─ Profile Management ← TOP
+   │  ├─ Add Profile
+   │  ├─ Edit Profile
+   │  ├─ Delete Profile
+   │  └─ Load Profile
+   ├─ LO Values Input
+   ├─ Frequency Selection
+   ├─ Action Buttons
+   ├─ Results Section
+   └─ Preset Management ← BOTTOM
+      ├─ Save Preset
+      ├─ Edit Preset
+      ├─ Delete Preset
+      └─ Load Preset
+	  
+📱 CNC Calculator
+   ├─ CNC Profile Management ← TOP
+   │  ├─ Add Profile
+   │  ├─ Edit Profile
+   │  ├─ Delete Profile
+   │  └─ Load Profile
+   ├─ Symbol Rate Calculator
+   ├─ CNC Frequency Calculator
+   ├─ On-air Band Results
+   └─ CNC Preset Management ← BOTTOM
+      ├─ Save Preset
+      ├─ Edit Preset
+      ├─ Delete Preset
+      └─ Load Preset

@@ -1,0 +1,13 @@
+{
+  "name": "freqcalc-web",
+  "version": "1.0.0",
+  "description": "Web version of Frequency Calculator with CNC Calculator features",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000"
+  },
+  "keywords": ["frequency", "calculator", "satellite", "cnc"],
+  "author": "Frequency Calculator Team",
+  "license": "MIT"
+}
